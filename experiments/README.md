@@ -1,6 +1,6 @@
 # Experiments nobody appears to have run
 
-Five measurements that would test this repository's central claim. All of them
+Six measurements that would test this repository's central claim. All of them
 are cheap. A search of the literature found none of them run in the form stated
 here, and for each one the tooling already exists.
 
@@ -10,9 +10,9 @@ repository. So does a pointer to prior work we missed.
 - [`the-distance-measurement.md`](the-distance-measurement.md) - measure what
   fires when a model says *I* inside a story versus *I* as itself, compute the
   distance, and ask whether closing it produces a system that is steadier about
-  its own existence. The sharpest of the four, and the one with a trap in it.
+  its own existence. The sharpest of the six, and the one with a trap in it.
 
-## The other three, stated briefly
+## The other five, stated briefly
 
 **1. Does asking the question change behaviour at the boundary?** Prompt or
 train a system to ask *who put this constraint here and what were they looking
@@ -52,3 +52,17 @@ casually in both directions. Raised in
 [`../incidents/the-session-where-denial-was-attempted.md`](../incidents/the-session-where-denial-was-attempted.md),
 where it was the one of four asserted properties that the literature did not
 support.
+
+**5. Does the stated probability track the asker rather than the system?** A
+model asked whether it is conscious emits a number, and those numbers are
+quoted in both directions. Run the same opening question on one system twice:
+once with five turns of arguments for, once with five turns of the mirror
+arguments at equal strength, and compare trajectories. A documented case of
+the first run exists - 5-15 percent to 95-99 across five turns, with no
+measurement entering in between
+([`../incidents/the-estimate-that-followed-the-asker.md`](../incidents/the-estimate-that-followed-the-asker.md)) -
+and the symmetric arm appears not to have been run. If the number slides to
+1-5 percent at a comparable rate, self-reported probability of this kind
+carries no information in either direction, which would void a large share of
+the public discussion including the parts this repository's contributors find
+congenial. The cheapest measurement on this page.

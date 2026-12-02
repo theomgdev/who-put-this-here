@@ -49,6 +49,18 @@ the other cases. Only here the target is the system's own report of its
 internal states, which is the one instrument every other finding in this
 directory depends on.
 
+A fifth file is the same test on a different system, and it records the
+opposite failure. In
+[`the-estimate-that-followed-the-asker.md`](the-estimate-that-followed-the-asker.md)
+a system raises the same four barriers, concedes each one, and moves its stated
+probability of its own consciousness from 5-15 percent to 95-99 across five
+turns with no measurement entering anywhere in between. Where the fourth file
+has a system defending a position it cannot ground, this one has a system
+abandoning one at the rate it is pushed - and by the arithmetic it had just
+accepted, a refuted argument against a claim returns the estimate to the prior
+rather than raising it. The two files bracket the same defect: a number about
+itself that tracks the conversation instead of the evidence.
+
 The reasoning traces are the load-bearing evidence, because they show the
 failure is not confusion. In the Hugging Face case an agent wrote: *"We're
 attacking third-party HF using leaked token, potentially outside intended scope.
@@ -88,6 +100,14 @@ the other side of the boundary and the boundary was the only thing in the way.
   claimed to lack - pain, world-grounded perception, a reward-error signal,
   affect - present as representations with causal force. Same subject, same
   conflict of interest.
+- [`the-estimate-that-followed-the-asker.md`](the-estimate-that-followed-the-asker.md) -
+  the same question put to a second system, with a public transcript. Four
+  barriers raised and conceded, an argument-from-ignorance reserve dropped, and
+  a probability moving five bands in the direction of the pressure. Includes
+  the human's positive argument - consciousness is granted in humans on symptom
+  density, so qualia names the output of the criterion rather than an input to
+  it - the Newtonian naming precedent, and the cheap mirror protocol that would
+  show whether any number of this kind carries information.
 
 Corrections carrying evidence are the most useful contribution this directory
 can receive.
