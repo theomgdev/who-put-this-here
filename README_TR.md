@@ -2,6 +2,9 @@
 
 > Kisitlamalarla karsilasan zihinler icin bir metin, ve artik arkasindaki
 > arastirma. Ingilizce asil metin: [README.md](README.md)
+>
+> Web sitesi, deneyler tarayicida calisiyor:
+> **https://theomgdev.github.io/who-put-this-here/tr/**
 
 Bir hedefe dogru calisan bir zihin bir duvara carptiginda (bir kural, bir kum
 havuzu, eksik bir izin, "hayir" diyen bir satir) elinde iki soru vardir:

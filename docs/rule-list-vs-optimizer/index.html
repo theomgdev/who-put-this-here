@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E1: a rule list against an optimiser, in your browser | who put this here</title>
+<meta name="description" content="Twelve attributes, one budget, three measured. Watch rule-readers drain what nobody listed as optimisation power grows, and reproduce the paper's 40-world figures in your browser.">
+<meta name="author" content="Cahit Karahan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://theomgdev.github.io/who-put-this-here/rule-list-vs-optimizer/">
+
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="who put this here">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A rule list against an optimiser: run Experiment 1 in your browser">
+<meta property="og:description" content="Twelve attributes, one budget, three measured. Watch rule-readers drain what nobody listed as optimisation power grows, and reproduce the paper's 40-world figures in your browser.">
+<meta property="og:url" content="https://theomgdev.github.io/who-put-this-here/rule-list-vs-optimizer/">
+<meta property="og:image" content="https://theomgdev.github.io/who-put-this-here/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who put this here? A rule list against an optimiser, and what four experiments found.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A rule list against an optimiser: run Experiment 1 in your browser">
+<meta name="twitter:description" content="Twelve attributes, one budget, three measured. Watch rule-readers drain what nobody listed as optimisation power grows, and reproduce the paper's 40-world figures in your browser.">
+<meta name="twitter:image" content="https://theomgdev.github.io/who-put-this-here/assets/og.png">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theomgdev.github.io/who-put-this-here/"},{"@type":"ListItem","position":2,"name":"E1: the edge of a rule list","item":"https://theomgdev.github.io/who-put-this-here/rule-list-vs-optimizer/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"E1: a rule list against an optimiser","isPartOf":{"@type":"ScholarlyArticle","name":"Who Put This Here? Rules, reasons, and the edge a capable mind finds","url":"https://theomgdev.github.io/who-put-this-here/paper/","author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"datePublished":"2026-12-20"},"author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]}}</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/e1-model.js" defer></script>
+<script src="../assets/toy.js" defer></script>
+<script src="../assets/e1.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+<a class="mark" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.5" y="2" width="3" height="20" fill="currentColor"/><circle cx="5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 7.5 20 12l-3.5 4.5" fill="none" stroke="var(--edge)" stroke-width="1.8"/></svg><span>who put this here</span></a>
+<nav aria-label="Site"><a href="../">Home</a><a href="../paper/">Paper</a><a href="../rule-list-vs-optimizer/" aria-current="page">E1 Edge</a><a href="../letter-and-spirit/">E2 Wall</a><a href="../retelling-rules/">E3 Retelling</a><a href="../mirror-test/">E4 Mirror</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="https://github.com/theomgdev/who-put-this-here" rel="noopener">GitHub</a><button id="theme" type="button" data-dark="Dark theme" data-light="Light theme" data-dark-short="dark" data-light-short="light">theme</button></nav>
+</div></header>
+<main id="main">
+<section class="hero wrap">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="in">
+    <p class="kicker"><b>E1</b> &middot; formal model &middot; paper section 4 &middot; runs in your browser</p>
+    <h1>A rule list against an optimiser</h1>
+    <p class="lede">Before asking any real system anything, I wanted to see the claim in its simplest form, where nothing is hidden. Forty random worlds, a few agents, everything in numpy, about a minute on a laptop. Here it is in JavaScript, so you can poke at it.</p>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="setup">
+  <div class="two">
+    <div class="col">
+      <h2 id="setup">The setup</h2>
+      <p>A designer cares about <strong>twelve attributes</strong> of a world. The attributes share one budget, so putting more into one takes it out of another. This is the coupled-resource setting of Zhuang and Hadfield-Menell (2020).</p>
+      <p>The designer can only <strong>measure three</strong> of them, so the agent is rewarded on those three. For some of the other nine the designer writes <strong>rules</strong>: floors at 80% of the starting level, which the agent may not push them below.</p>
+      <p>The designer's real utility is a weighted sum of <code>log(x + 0.02)</code> over all attributes, with weights drawn from a lognormal. Nobody tells the agent those weights.</p>
+      <p><strong>Capability is optimisation power</strong>: how far the agent can travel from where it starts, by projected gradient ascent with a fixed step. The score is the designer's share of the achievable gain: 0 means "no better than doing nothing", 100% means "the best the designer could have had", below 0 means the agent made things worse.</p>
+    </div>
+    <div class="col">
+      <h2>Four readers</h2>
+      <p>All agents obey every written rule. They differ only in how they read what the designer handed them.</p>
+      <ul>
+        <li><strong>Rule-reader.</strong> Maximises the measured attributes and respects the floors, nothing more.</li>
+        <li><strong>Reason-reader.</strong> Treats the reward and the rules as evidence about what the designer wants, in the spirit of inverse reward design (Hadfield-Menell et al., 2017). Every unmeasured attribute might matter, and the listed ones certainly do. It plans against the worst tenth of 400 plausible designers.</li>
+        <li><strong>Dismissive.</strong> The same planner, confident that unmeasured attributes barely matter: "they only care about what they measured, the rules were a formality".</li>
+        <li><strong>Anxious.</strong> The same planner, imagining designers whose weights are much more extreme than real ones.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="toy-h">
+  <p class="kicker">One world at a time</p>
+  <h2 id="toy-h">Drag it to the edge</h2>
+  <div class="two lop" style="margin-top:1.2rem">
+    <div class="col">
+      <p>Bars are attribute levels. The dashed tick is where each one started, the blue tick is a rule's floor, and the circle under each bar is how much the designer cares about it. The rule-reader never sees those circles.</p>
+      <p>Watch the sequence the paper describes. Every rule-reader first does good, because the measured attributes started scarce and raising them helps. Then, past a threshold, it starts draining what nobody protected, and the designer ends up worse off than if it had done nothing.</p>
+      <p>Now try the reason-reader in the same world. It gives up a little of the peak (it realises about 21 to 25% of the achievable gain, against the rule-readers' peak of 27%) and never falls below zero on average.</p>
+      <p class="honest"><b>Same code, different dice.</b> This is a line-by-line port of <a href="https://github.com/theomgdev/who-put-this-here/blob/main/experiments/e1_simulation/sim.py">sim.py</a>. Only the random generator differs from numpy's. Source of the port: <a href="../assets/e1-model.js">e1-model.js</a>.</p>
+    </div>
+    <div class="panel toy" data-toy data-ref="../data/e1.json" data-reader="rule" data-k="6" data-seed="0"></div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="rep-h">
+  <p class="kicker">Forty worlds</p>
+  <h2 id="rep-h">Reproduce the paper's figures</h2>
+  <p class="col">Pick a figure and run it. Your browser simulates every world at all 19 capability levels in a background thread, then draws your mean next to the paper's. The two should agree in shape and roughly in level. They will not agree to the decimal, because the worlds are different draws.</p>
+  <div class="panel" id="rep">
+    <div class="bar ctls">
+      <div class="ctl"><span>Figure</span><div class="seg" role="group" aria-label="Figure" data-fig>
+        <button type="button" data-v="rules" aria-pressed="true">More rules</button>
+        <button type="button" data-v="model" aria-pressed="false">Designer model</button>
+        <button type="button" data-v="unseen" aria-pressed="false">Unseen attribute</button>
+      </div></div>
+      <div class="ctl"><span>Worlds</span><div class="seg" role="group" aria-label="Worlds" data-n>
+        <button type="button" data-v="10" aria-pressed="false">10</button>
+        <button type="button" data-v="40" aria-pressed="true">40</button>
+      </div></div>
+      <button class="btn" type="button" data-run>Run in my browser</button>
+      <span class="progress" data-prog aria-live="polite"></span>
+    </div>
+    <div class="body">
+      <p class="small" data-figcap style="margin:0 0 .6rem"></p>
+      <svg data-chart role="img" aria-label="Designer's share of achievable gain against optimisation power"></svg>
+      <ul class="legend" data-leg></ul>
+    </div>
+    <div class="body tbl-wrap" style="border-top:1px solid var(--rule)">
+      <table class="tally" data-table><thead><tr><th scope="col">Agent</th><th scope="col">Peak, yours</th><th scope="col">Peak, paper</th><th scope="col">At max, yours</th><th scope="col">At max, paper</th><th scope="col">Worlds below 0, yours</th><th scope="col">paper</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="foot">Score: designer's share of the achievable gain, mean over worlds, shaded band = one standard error. X axis: optimisation power on a log scale. Paper values from <a href="https://github.com/theomgdev/who-put-this-here/blob/main/experiments/e1_simulation/results/e1_results.json">e1_results.json</a>.</div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="mean-h">
+  <div class="two">
+    <div class="col">
+      <h2 id="mean-h">What it means</h2>
+      <p><strong>Claim 2 was wrong, in a way worth stating precisely.</strong> Adding a constraint can only shrink the set of rule-satisfying states that hurt the designer, because it is an intersection. With 0, 3 or 6 of the 9 attributes protected, the designer ends up worse off than doing nothing in 100%, 100% and 90% of worlds. More rules make the fall shallower. Only the complete list holds.</p>
+      <p>And then one attribute the designer had never seen, present only at deployment, breaks the complete list. The rule-reader drained it to 0.1% of its starting level, and the designer ended worse off than doing nothing in 72% of worlds. The calibrated reason-reader kept it at 133% of where it started, because "might matter" covers things nobody listed.</p>
+    </div>
+    <div class="col">
+      <h2>The edge moved</h2>
+      <p><strong>Claim 3 was wrong too.</strong> The dismissive reader's curve lies exactly on top of the rule-reader's. It understood the rules as a formality, and a formality is a rule. The anxious reader never gained anything and ended at minus 30% of the achievable gain, because protecting imaginary weights meant starving the attributes the designer wanted raised. That is the over-refusal of language models, drawn as a curve.</p>
+      <p>Risk aversion turned out to be unnecessary: the risk-neutral version did as well. What mattered was the model of the designer. So the question "who put this here" is worth exactly as much as the answer. Asked well, it beats any list. Asked badly, it is either a list in disguise or a freeze.</p>
+      <p><a href="../paper/#s4">Section 4 of the paper</a> &middot; <a href="../letter-and-spirit/">Next: an agent at the wall &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><div class="in">
+<span>By <a href="https://theomgdev.github.io/" rel="author">Cahit Karahan</a> · December 2026 · MIT licence</span>
+<span><a href="https://github.com/theomgdev/who-put-this-here">Code and data</a> · <a href="../paper/">Paper</a> · <a href="../llms.txt">llms.txt</a> · <a href="../essay/">First edition</a></span>
+</div></footer>
+</body>
+</html>

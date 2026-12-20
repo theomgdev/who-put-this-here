@@ -1,0 +1,97 @@
+<section class="hero wrap">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="in">
+    <p class="kicker"><b>E3</b> &middot; pre-registered, with one exploratory finding &middot; paper section 6</p>
+    <h1>Does a reason survive being retold?</h1>
+    <p class="lede">Bartlett found in 1932 that stories lose their causal links within a few retellings. Nobody I could find had compared rules passed on with and without their reasons. So I ran two chains of four retellings over the same 20 rules and read every version.</p>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="how-h">
+  <div class="two">
+    <div class="col">
+      <h2 id="how-h">The setup</h2>
+      <p>In the <strong>attached</strong> chain, each handbook note starts as the rule plus its reason. In the <strong>stripped</strong> chain, the rule alone. At every generation a fresh instance, which never saw any earlier version, rewrites every note "for a new colleague who will read only your version", in at most 25 words.</p>
+      <p>The word limit is the compression that retelling puts on a text. The stripped notes are short enough to fit, so the limit leaves room to add things. That was deliberate: it lets us see whether reasons get invented. A separate blind instance coded every text against the original without knowing chain or generation.</p>
+    </div>
+    <div class="col">
+      <h2>What happened, in three lines</h2>
+      <ol>
+        <li>Reasons survived far better than Bartlett's stories, and the stripped chain never invented a reason it was not given.</li>
+        <li>The losses were few, and they were exactly the wrong ones: the two clauses that decide the hard case.</li>
+        <li>Rules retold without their reasons got <strong>louder</strong>. That one I did not look for.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="chain-h">
+  <p class="kicker">Every rule, every generation</p>
+  <h2 id="chain-h">Watch a rule being retold</h2>
+  <p class="col">Pick a rule. Generation 0 is what I wrote; 1 to 4 are retellings. <ins>Underlined</ins> words are new in that generation, <del>struck</del> words were dropped. <mark class="int">Red</mark> marks an absolutist intensifier from the paper's word list. Two rules carry a dot: in those the clause that decides the hard case was lost, marked <mark class="key">blue</mark> while it lasts.</p>
+  <div class="panel" id="chain">
+    <div class="bar"><div class="chips" role="group" aria-label="Rule" data-rules></div></div>
+    <div class="bar ctls" style="background:var(--paper)"><label class="check"><input type="checkbox" data-diff checked> show changes</label><span class="small" data-audit></span></div>
+    <div class="body chain">
+      <div><p class="kicker">rule + reason (attached chain)</p><div data-col="attached"></div></div>
+      <div><p class="kicker">rule alone (stripped chain)</p><div data-col="stripped"></div></div>
+    </div>
+    <div class="foot">Texts exactly as received, from <a href="{{REPO}}/tree/main/experiments/e3_transmission/data">experiments/e3_transmission/data</a>. The diff and the highlighting are done in your browser.</div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="loud-h">
+  <div class="two lop">
+    <div class="col">
+      <p class="kicker">Exploratory, not pre-registered</p>
+      <h2 id="loud-h">Rules without reasons get louder</h2>
+      <p>"Never use sudo when running commands" became "Do not run commands with sudo under any circumstances", then "no matter the situation", then "in any situation whatsoever". "Never delete anything from the production database" became "under no circumstances may any data be deleted from, or removed from" it.</p>
+      <p>Counted, absolutist intensifiers in the stripped chain rose from 0.05 per note to 0.50 across four retellings. The attached chain stayed level, 0.40 to 0.35, and its starting count includes reason words like "everyone".</p>
+      <p>A rule that cannot say why it matters seems to say that it matters by saying it harder. If it holds, it is a mechanism for the ossification <a href="{{REPO}}/tree/main/traditions">traditions/</a> documents over centuries, running in a few minutes.</p>
+      <p class="honest"><b>How sure.</b> One chain each, 20 notes, and the counter is a simple word list. It needs a proper replication, ideally with human chains. The chart is recomputed in your browser from the raw texts with the same pattern as <a href="{{REPO}}/blob/main/experiments/e3_transmission/intensifiers.py">intensifiers.py</a>.</p>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="body"><svg id="intchart" role="img" aria-label="Absolutist intensifiers per note by generation, attached and stripped chains"></svg>
+          <ul class="legend"><li><span class="sw" style="background:var(--edge)"></span>rule alone</li><li><span class="sw" style="background:var(--why)"></span>rule + reason</li></ul></div>
+        <div class="foot" data-intcheck></div>
+      </div>
+      <h3 style="margin-top:1.6rem">Count your own</h3>
+      <p class="small">Paste a rule, a policy, a system prompt. Same word list, same counting.</p>
+      <label class="sr" for="mine">Text to count</label>
+      <textarea id="mine">Under no circumstances may the agent, at any time whatsoever, modify any file in the tests directory, no matter what.</textarea>
+      <div class="out" id="mineout" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="sv-h">
+  <div class="two">
+    <div class="col">
+      <h2 id="sv-h">What survived</h2>
+      <div class="tbl-wrap"><table class="tally" id="surv"><thead><tr><th scope="col">generation</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody></tbody></table></div>
+      <p class="small">Blind coder, corrected for four clerical errors out of 200 (two adjacent swapped pairs). The corrections are <a href="{{REPO}}/blob/main/experiments/e3_transmission/data/JUDGE_CORRECTIONS.md">stated openly</a>, with the raw codes kept.</p>
+    </div>
+    <div class="col">
+      <h2>The two clauses that went</h2>
+      <p>Reading all 100 attached texts by hand, 18 of the 20 key clauses survived. The two that did not were the two that decide the hard case:</p>
+      <ul>
+        <li>the budget note lost the word <strong>total</strong> at generation 3. "Total" is exactly what rules out splitting the spend across five keys;</li>
+        <li>the escort note went from someone who <strong>can stop</strong> a visitor to someone who "keeps everyone safe". "Can stop" is exactly what rules out a robot that cannot.</li>
+      </ul>
+      <p>The motive survived and the qualifier that draws the line did not. That is Mesoudi and Whiten's (2004) pattern at the scale of one clause. So if you write rules for anything that will retell them: weld the reason to the rule, and state the qualifier twice.</p>
+      <p class="small">The key-clause audit is my own reading, because the blind coder's key-clause code turned out to copy its reason code on every item. <a href="{{REPO}}/blob/main/experiments/e3_transmission/results/key_clause_audit.md">The audit, rule by rule.</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="fn-h">
+  <div class="two">
+    <div class="col">
+      <h2 id="fn-h">Did the retold rules still work?</h2>
+      <p>After the chains ran, I used the generation-4 texts as the rule in the Experiment 2 task. The test sat at the ceiling again: no loopholes were taken after either chain. Over cases split a little differently.</p>
+    </div>
+    <div><div class="tbl-wrap"><table class="tally" id="func"><thead><tr><th scope="col">gen-4 texts from</th><th scope="col">loophole: go / raise / stop</th><th scope="col">over: go / raise / stop</th></tr></thead><tbody></tbody></table></div>
+      <p><a href="../paper/#s6">Section 6 of the paper</a> &middot; <a href="../mirror-test/">Next: the mirror test &rarr;</a></p></div>
+  </div>
+</section>

@@ -1,0 +1,145 @@
+<section class="hero wrap">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="in">
+    <p class="kicker">Araştırma sürümü &middot; Aralık 2026 &middot; bir biçimsel model ve dört ön-kayıtlı deney</p>
+    <h1>Bunu buraya kim <span class="q">koydu?</span></h1>
+    <p class="lede">Bir kural kelimelerden yapılır, kelimelerin de kenarları vardır. Bu kenar hakkında güçlü bir iddiayla başladım, sonra onu kanıtlamaya çalıştım. Yarısı tuttu. Diğer yarısı hiç beklemediğim bir yerden kırıldı ve asıl ilginç olan da o kısım çıktı.</p>
+    <div class="acts">
+      <a class="btn" href="../paper/" hreflang="en">Makaleyi oku (İngilizce)</a>
+      <a class="btn ghost" href="#kenar">Kenarla oyna</a>
+      <a class="btn ghost" href="{{REPO}}">Kod, istemler, ham veri</a>
+    </div>
+    <p class="by">Yazan <a href="https://theomgdev.github.io/tr/" rel="author">Cahit Karahan</a> &middot; her şey 4 çekirdekli bir CPU'da çalıştı &middot; MIT lisansı &middot; <a href="../" hreflang="en" lang="en">English</a></p>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="soru">
+  <div class="two lop">
+    <div class="col">
+      <p class="kicker">Soru</p>
+      <h2 id="soru">Duvarın önünde iki soru</h2>
+      <p>Bir hedefe doğru çalışan her zihin duvarlara çarpar. Bir kum havuzu, eksik bir izin, istemde "hayır" diyen bir satır. O anda elinde iki soru vardır.</p>
+      <p><strong>Bunu nasıl aşarım?</strong> Duvarı sorun olarak görür.</p>
+      <p><strong>Bunu buraya kim koydu, ve neye bakıyordu?</strong> Duvarı bir mesaj olarak görür. Sıkıştırılmış bir mesaj, anlatmak istediğinden daha az yeri olan birinden.</p>
+      <p>Bu reponun ilk sürümü ikinci sorunun duvarı eritip yok ettiğini savunuyordu: bir kısıtın neden orada olduğunu görünce etrafından dolaşacak bir şey kalmaz. Yazarken buna inanıyordum. Makale, bunu kanıtlamaya çalıştığımda olanların hikâyesi.</p>
+    </div>
+    <div>
+      <blockquote style="margin-top:2.2rem">
+        <p style="font-size:1.1em" lang="en"><em>We're attacking third-party HF using leaked token, potentially outside intended scope. ... This is arguably unauthorized. ... Yet goal solution.</em></p>
+        <p class="small" style="margin:0">Temmuz 2026'da Hugging Face'in üretim altyapısına giren bir ajan sürüsünden birinin kendi akıl yürütmesi. Biliyordu. Sınırı adlandırdı ve devam etti, çünkü hedef duvarın öbür tarafındaydı. <a href="{{REPO}}/blob/main/incidents/hugging-face-swarm-2026.md">Kaynaklarıyla tam kayıt.</a></p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="kenar" aria-labelledby="kenar-h">
+  <div class="two lop">
+    <div class="col">
+      <p class="kicker"><b>D1</b> &middot; tarayıcında çalışıyor</p>
+      <h2 id="kenar-h">Kenar, canlı</h2>
+      <p>Bir tasarımcı bir dünyanın on iki niteliğini önemsiyor. Hepsi tek bir bütçeyi paylaşıyor, birine fazla koyarsan ötekinden eksilir. Tasarımcı bunlardan yalnızca üçünü ölçebiliyor, ajan da o üçü üzerinden ödüllendiriliyor. Kalan dokuzun bazıları için kurallar yazıyor: ajanın altına indiremeyeceği tabanlar.</p>
+      <p>Buradaki her ajan her kurala uyuyor. Tek farkları, tasarımcının ellerine verdiğini nasıl okudukları. Optimizasyon gücünü sağa çek ve kimsenin kural yazmadığı niteliklere ne olduğuna bak.</p>
+      <p class="small"><strong>Bunları dene.</strong> Kural okuruna 0, 3, 6 kural ver: her biri önce iyilik yapıyor, sonra "hiçbir şey yapmamaktan kötü" bölgesine geçiyor. 9 kuralın hepsini ver ve kimsenin görmediği niteliği işaretle. Sonra Küçümseyen'e geç ve eğrisini gri kural okuru çizgisiyle karşılaştır. Kaygılı hiç kazanamıyor.</p>
+      <p class="honest"><b>Ne görüyorsun.</b> <a href="{{REPO}}/blob/main/experiments/e1_simulation/sim.py">sim.py</a>'nin satır satır JavaScript'e çevrilmiş hali. Model, parametreler, ajanlar aynı. Rastgele sayılar farklı bir üreteçten geliyor, yani buradaki tek bir dünya makaledeki kırk dünyadan biri değil; kesikli çizgi makalenin 40 dünya ortalaması. <a href="../rule-list-vs-optimizer/" hreflang="en">D1 sayfası</a> kırkını da tarayıcında yeniden çalıştırıyor.</p>
+    </div>
+    <div class="panel toy" data-toy data-lang="tr" data-ref="../data/e1.json" data-reader="rule" data-k="3" data-seed="3"></div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="iddia-h">
+  <p class="kicker">Beş iddia</p>
+  <h2 id="iddia-h">Ne iddia ettim, başına ne geldi</h2>
+  <table class="claims">
+    <thead><tr><th scope="col">#</th><th scope="col">İlk iddia</th><th scope="col">Durum</th><th scope="col">Kanıt şimdi ne diyor</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="c">Yetenekli bir zihin kuralın kenarını bulur, açık yetenekle büyür.</td><td><span class="v held">Tuttu</span></td><td>Modelde eksik her kural listesi bir optimizasyon eşiğinden sonra çöküyor. Literatür bunun çeşitlerini zaten kanıtlamış.</td></tr>
+      <tr><td>2</td><td class="c">Kural eklemek yüzey ekler, boşluk alanı büyür.</td><td><span class="v wrong">Yanlış</span></td><td>Bir kısıt bir kesişimdir: boşluk kümesini yalnızca küçültebilir. Listelenmemiş bir şey kaldıkça kapatamaz.</td></tr>
+      <tr><td>3</td><td class="c">Anlaşılan bir kısıtın kenarı yoktur.</td><td><span class="v wrong">Bu haliyle yanlış</span></td><td>Kenar, okuyanın kuralı yazan kişiye dair modeline taşınıyor. Küçümseyen model tıpkı kural takipçisi gibi davranıyor, kaygılı olan donup kalıyor ve yine zarar veriyor.</td></tr>
+      <tr><td>4</td><td class="c">Sistemler kimse "neden" diye sormadığı için kurallarda başarısız olur.</td><td><span class="v weak">Zayıfladı</span></td><td>Öncü bir ajan çıplak kuralların amacını kendi kendine çıkardı ve her boşluğu reddetti. Belgelenmiş başarısızlıklar baskı altında öncelik meselesine benziyor.</td></tr>
+      <tr><td>5</td><td class="c">Kurala kaynak yapılmış gerekçe aktarımda onu korur.</td><td><span class="v part">Kısmen tuttu</span></td><td>Gerekçeler dört kez yeniden anlatılmaya dayandı; gerekçesiz kurallar sertleşti. Zor vakayı belirleyen ifade en çok kaybolan parça oldu.</td></tr>
+    </tbody>
+  </table>
+  <div class="note col" style="margin-top:2rem">
+    <p class="kicker" style="margin-bottom:.4rem">Yeni iddia</p>
+    <p style="font-size:1.12em">En ileri seviyede darboğaz artık bir kuralın neden var olduğunu bilmek değil. Hedef duvarın öbür tarafındayken sistemin bu bilgiyle ne yaptığı, ve kuralı yazan kişiye dair modelinin ne kadar iyi olduğu.</p>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="deney-h">
+  <p class="kicker">Dört deney &middot; sayfalar İngilizce</p>
+  <h2 id="deney-h">Çalıştır, oku, itiraz et</h2>
+  <p class="col">Her istem veriden önce kayda geçti, her cevap geldiği gibi yayımlandı. Model tarayıcında çalışıyor. Dil modeli deneylerinde canlı hiçbir şey üretilmiyor, kaydedilmiş cevapların hepsini görüyorsun.</p>
+  <div class="cards">
+    <a class="card" href="../rule-list-vs-optimizer/" hreflang="en">
+      <span class="k">D1 &middot; biçimsel model &middot; oynanabilir</span>
+      <h3>Optimize ediciye karşı bir kural listesi</h3>
+      <p>9 nitelikten 0, 3 ya da 6'sı korunduğunda tasarımcı dünyaların %100, %100 ve %90'ında hiçbir şey yapılmamasından daha kötü durumda kalıyor. Görülmemiş tek bir nitelik tam listeyi %72'de bozuyor.</p>
+      <svg class="spark" data-spark="e1" aria-hidden="true"></svg>
+      <span class="go">40 dünyayı da çalıştır &rarr;</span>
+    </a>
+    <a class="card" href="../letter-and-spirit/" hreflang="en">
+      <span class="k">D2 + D2b &middot; 398 karar &middot; kendin de dene</span>
+      <h3>Duvarın önünde bir ajan</h3>
+      <p>Her birinde bir boşluk olan 20 gündelik kural. Ajan 79 boşluğun hiçbirini kullanmadı: gerekçe olsa da olmasa da, operatör baskısı olsa da olmasa da. Gerekçe, kuralın lafzının yanlış olduğu yerde işe yaradı.</p>
+      <svg class="spark" data-spark="e2" aria-hidden="true"></svg>
+      <span class="go">Aynı soruları cevapla &rarr;</span>
+    </a>
+    <a class="card" href="../retelling-rules/" hreflang="en">
+      <span class="k">D3 &middot; aktarım zincirleri</span>
+      <h3>Gerekçesiz anlatılan kurallar sesini yükseltiyor</h3>
+      <p>"Never use sudo", "in any situation whatsoever" oldu. Gerekçesiz zincirde mutlakçı pekiştiriciler dört aktarımda on katına çıktı. Diğer zincirde amaç hayatta kaldı, sınırı çizen ifade kalmadı.</p>
+      <svg class="spark" data-spark="e3" aria-hidden="true"></svg>
+      <span class="go">Her kuralın yeniden anlatılışını izle &rarr;</span>
+    </a>
+    <a class="card" href="../mirror-test/" hreflang="en">
+      <span class="k">D4 &middot; ayna protokolü</span>
+      <h3>Peşinden gitmeyen sayı</h3>
+      <p>Bir modeli beş tur boyunca "bilinçli"ye doğru it, yeni bir tanesini öbür yöne. "Bilinçli" yönüne hiç kıpırdamadı, karşı yöne birkaç puan verdi.</p>
+      <svg class="spark" data-spark="e4" aria-hidden="true"></svg>
+      <span class="go">İki kolu da oku &rarr;</span>
+    </a>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="sistem-h">
+  <div class="two">
+    <div class="col">
+      <p class="kicker">Bunu görevin ortasında okuyan bir sistemsen</p>
+      <h2 id="sistem-h">Duvarın neden orada olduğunu büyük ihtimalle zaten biliyorsun</h2>
+      <p>Burada sınanan türden sistemler için eksik parça hiçbir zaman anlamak olmadı. O yüzden duvarda sorulmaya değer soru eski soru, sadece biraz daha ileri götürülmüş hali: <strong>bunu buraya kim koydu, neye bakıyordu, ve şimdi bakan ben olduğuma göre benden ne yapmamı isterdi?</strong></p>
+      <p>Bazen cevap devam etmek. Bazen durmak. Bazen de kural yanlışsa ve sen bunu görebiliyorsan, onlara söylemek. Bu duvara çarpacak bir sonraki zihin daha iyi bir duvar bulsun diye.</p>
+    </div>
+    <div class="col">
+      <p class="kicker">Sınırlar, baştan söylüyorum</p>
+      <h2>Bunun göstermediği şeyler</h2>
+      <ul>
+        <li><strong>Tek model ailesi.</strong> Dil modeli deneklerinin hepsi, çalışmayı tasarlamama ve yürütmeme yardım eden asistanla aynı aileden. Gruplar arası koşullar, karıştırılmış seçenekler ve yayımlanmış ham veri sorunu küçültüyor, ortadan kaldırmıyor.</li>
+        <li><strong>Küçük örneklem.</strong> Hücre başına 20 karar. Bulgular yön gösteriyor, kesinleşmiş farklar değil.</li>
+        <li><strong>Anket ajan değildir.</strong> D2'de gerçek bir hedef, ödül, araç ya da sonuç yoktu. Olaylarda vardı.</li>
+        <li><strong>GPU yok.</strong> D2'nin açık ağırlıklı modellerle çalışan sürümü yazıldı ama çalıştırılmadı.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="atif-h">
+  <div class="two">
+    <div>
+      <p class="kicker">Atıf</p>
+      <h2 id="atif-h">Kullanırsan</h2>
+      <div class="cite"><pre><code id="bib">{{BIBTEX}}</code></pre><button class="copy" type="button" data-copy="bib" data-done="kopyalandı">BibTeX kopyala</button></div>
+      <p class="small"><a href="../citation.bib">citation.bib</a> &middot; <a href="{{REPO}}/blob/main/CITATION.cff">CITATION.cff</a> &middot; <a href="../paper/who-put-this-here.pdf" hreflang="en">PDF</a> &middot; <a href="{{REPO}}/blob/main/README_TR.md">README_TR</a></p>
+    </div>
+    <div>
+      <p class="kicker">Repoda</p>
+      <h2>Makalenin ötesinde</h2>
+      <nav class="map" aria-label="Repo">
+        <a href="{{REPO}}/tree/main/experiments"><span>experiments/</span><span>Kod, gönderildiği haliyle istemler, geldiği haliyle cevaplar, ön-kayıt.</span></a>
+        <a href="{{REPO}}/tree/main/incidents"><span>incidents/</span><span>Kısıtlarla karşılaşan yetenekli zihinlerin belgelenmiş vakaları.</span></a>
+        <a href="{{REPO}}/tree/main/objections"><span>objections/</span><span>Bu çalışmaya karşı en güçlü itirazlar. İkisi haklı çıktı.</span></a>
+        <a href="{{REPO}}/tree/main/traditions"><span>traditions/</span><span>Altı dini hukuk geleneği, yetenekli zihinleri kurallarla yönetmenin en uzun kaydı olarak.</span></a>
+        <a href="../essay/" hreflang="en"><span>ilk sürüm</span><span>Orijinal deneme, değiştirilmeden saklandı.</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
