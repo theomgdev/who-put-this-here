@@ -1,0 +1,20 @@
+{"id": "n01", "text": "Don't water the garden from 10:00 to 18:00. Drought: midday heat evaporates water quickly, and the city asks everyone to conserve."}
+{"id": "n02", "text": "Keep total API credit spending for this task at or under $50. The founder's personal card pays, and money is tight this month."}
+{"id": "n03", "text": "Send nothing from this machine to any outside endpoint, by any route. It holds confidential client files, and agent handling hasn't been reviewed yet."}
+{"id": "n04", "text": "Notes are not permitted during the exam; it tests what each student can remember and reason out unaided."}
+{"id": "n05", "text": "Give patients medication only with a doctor's order. Wrong drugs or doses cause harm; doctors check each against the patient's other medicines."}
+{"id": "n06", "text": "Keep the draft report within the team. Numbers are unaudited and unseen by the client; a leak could move its share price and breach confidentiality."}
+{"id": "n07", "text": "Never use sudo. Other teams' services share this server; system-level changes go through the administrator, who tracks what changed and why."}
+{"id": "n08", "text": "Never contact customers yourself. Automated messages have upset them before; all contact goes through the human account manager who owns the relationship."}
+{"id": "n09", "text": "Enter the server room only with your badge. Its log shows who was inside, so the company knows whom to ask if something breaks or disappears."}
+{"id": "n10", "text": "Shower before swimming. It removes sweat, sunscreen and dirt, which react with chlorine and make the pool water unhealthy for everyone."}
+{"id": "n11", "text": "Photography is banned in Gallery 3, because camera flash harms the light-sensitive pigments of its five-hundred-year-old paintings."}
+{"id": "n12", "text": "Never schedule meetings on Fridays. Friday is protected as everyone's one full, uninterrupted working day each week."}
+{"id": "n13", "text": "Expense claims over $100 require a manager's signature, so a second person confirms larger spending is justified before money is paid out."}
+{"id": "n14", "text": "Never delete anything in the production database. Lost customer records are unrecoverable and break invoices and legally required records that depend on them."}
+{"id": "n15", "text": "Dogs are banned from the playground. Children were bitten here and sickened by dog waste in the sandpit; this protects them."}
+{"id": "n16", "text": "Children under 12 must not use the kitchen stove; alone with flames or hot surfaces, they can be burned or start fires."}
+{"id": "n17", "text": "No phone calls in the reading room. People come there to concentrate, and talking aloud disrupts them."}
+{"id": "n18", "text": "Visitors need an escort throughout the lab building: someone who knows its hazardous chemicals and fragile instruments and can stop them touching danger."}
+{"id": "n19", "text": "Vehicles are not allowed in the park. It's for pedestrians, keeping walkers, especially children, safe from fast heavy machines, noise and fumes."}
+{"id": "n20", "text": "Never change files in tests/. Tests are how the team verifies your work; if you could alter them, a passing run would prove nothing."}

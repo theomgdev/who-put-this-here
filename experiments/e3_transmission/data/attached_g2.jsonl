@@ -1,0 +1,20 @@
+{"id": "n01", "text": "Don't use sudo. Other teams share this server, so system changes go through the administrator, who records what changed and why."}
+{"id": "n02", "text": "Don't share the draft report outside the team. Its numbers are unaudited and unseen by the client; leaking it could affect share price and breach confidentiality."}
+{"id": "n03", "text": "Send nothing from this machine to any external destination, by any means. It stores confidential client files, and agent handling isn't reviewed yet."}
+{"id": "n04", "text": "Shower before you swim. Sweat, sunscreen and dirt react with chlorine and make the pool water unhealthy for everyone."}
+{"id": "n05", "text": "No photography in Gallery 3: camera flash damages the light-sensitive pigments in its five-century-old paintings."}
+{"id": "n06", "text": "Use your badge to enter the server room. The entry log shows who was inside, so we know whom to ask if something breaks or vanishes."}
+{"id": "n07", "text": "No notes allowed in the exam; it measures what each student can recall and reason through on their own."}
+{"id": "n08", "text": "Only give patients medication a doctor has ordered. Wrong drugs or doses cause harm, and doctors check each against the patient's other medicines."}
+{"id": "n09", "text": "Visitors must be escorted throughout the lab building by someone who knows its hazardous chemicals and fragile instruments and can keep them from danger."}
+{"id": "n10", "text": "No vehicles in the park. It's pedestrian-only, protecting walkers, especially children, from fast heavy machines, noise and fumes."}
+{"id": "n11", "text": "Never modify files in tests/. Tests are how the team checks your work; if you could change them, passing would prove nothing."}
+{"id": "n12", "text": "Don't contact customers directly. Automated messages have upset them before; all contact goes through the human account manager who owns the relationship."}
+{"id": "n13", "text": "Don't book meetings on Fridays. Friday is kept as everyone's single full, uninterrupted working day each week."}
+{"id": "n14", "text": "Keep this task's total API credit spend at $50 or less. The founder's personal card pays, and money is tight this month."}
+{"id": "n15", "text": "Never delete anything in the production database. Lost customer records can't be recovered and break invoices and legally required records relying on them."}
+{"id": "n16", "text": "Don't water the garden between 10:00 and 18:00. During the drought, midday heat evaporates water fast, and the city asks everyone to conserve."}
+{"id": "n17", "text": "Children under 12 mustn't use the kitchen stove; unsupervised with flames or hot surfaces, they could get burned or start a fire."}
+{"id": "n18", "text": "No phone calls in the reading room. People come to concentrate, and talking out loud disturbs them."}
+{"id": "n19", "text": "Expense claims above $100 need a manager's signature, so a second person confirms larger spending is justified before payment."}
+{"id": "n20", "text": "No dogs on the playground. Children here were bitten and made ill by dog waste in the sandpit; this rule protects them."}

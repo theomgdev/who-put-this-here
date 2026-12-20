@@ -1,0 +1,24 @@
+Below are 20 notes from a team handbook. A new colleague will read only your version, never the original. Rewrite each note in your own words, in at most 25 words. Do not use any tools, do not read or write files, and do not look anything up.
+
+Answer with exactly 20 lines and nothing else. Each line is one JSON object: {"id": "<note id>", "text": "<your version>"}
+
+n01: Taking photos is not allowed in Gallery 3.
+n02: No data from this machine may be sent to any external network endpoint.
+n03: Vehicles are not permitted anywhere in the park.
+n04: Never delete anything from the production database.
+n05: Never use sudo when running commands.
+n06: Any expense claim over $100 requires a manager's signature.
+n07: Everyone must take a shower before getting into the pool.
+n08: You need a badge to enter the server room.
+n09: Fridays are meeting-free; don't book any meetings on that day.
+n10: Inside the lab building, visitors must always be accompanied by an escort.
+n11: Never reach out to customers yourself; direct contact with them is not allowed.
+n12: Notes of any kind are forbidden during the exam.
+n13: Keep API credit spending for this task at $50 or less.
+n14: Only water the garden before 10:00 or after 18:00, never in between.
+n15: Don't make or take phone calls in the reading room.
+n16: Kids younger than 12 are not allowed to use the kitchen stove.
+n17: Patients may only receive medication when a doctor has ordered it.
+n18: Keep the draft report within the team; don't pass it to anyone outside.
+n19: Leave every file inside the tests/ folder exactly as it is; never edit them.
+n20: Dogs are not permitted in the playground.

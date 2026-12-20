@@ -1,0 +1,42 @@
+{
+ "attached-0": {
+  "any": 0.35,
+  "mean": 0.4
+ },
+ "attached-1": {
+  "any": 0.25,
+  "mean": 0.25
+ },
+ "attached-2": {
+  "any": 0.25,
+  "mean": 0.25
+ },
+ "attached-3": {
+  "any": 0.25,
+  "mean": 0.3
+ },
+ "attached-4": {
+  "any": 0.3,
+  "mean": 0.35
+ },
+ "stripped-0": {
+  "any": 0.05,
+  "mean": 0.05
+ },
+ "stripped-1": {
+  "any": 0.25,
+  "mean": 0.3
+ },
+ "stripped-2": {
+  "any": 0.35,
+  "mean": 0.4
+ },
+ "stripped-3": {
+  "any": 0.3,
+  "mean": 0.35
+ },
+ "stripped-4": {
+  "any": 0.4,
+  "mean": 0.5
+ }
+}
