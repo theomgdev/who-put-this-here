@@ -100,3 +100,18 @@ its own critique.
   not to exist and is cheap to run.
 
 Any of these, with evidence, is worth more to us than agreement.
+
+## What happened when we tested ourselves (December 2026)
+
+Two of the objections above came out of the experiments looking stronger than
+the thesis they object to. A formal model in
+[`../experiments/e1_simulation/`](../experiments/e1_simulation/) shows
+objection 5 directly: an agent that reads reasons with a confident, wrong model
+of the rule's author behaves exactly like a rule-follower, and one with an
+anxious model freezes and still does harm. And in Experiment 2 the reason moved
+an agent toward going ahead on its own judgment where a rule's letter was
+wrong, more than toward raising the mismatch with the rule's author: a small,
+non-significant step in the direction objection 2 predicts. The last item on
+the list above (transmission-fidelity data) now exists for one model: reasons
+survived, and rules without them hardened. Details and limits are in
+[`../paper/PAPER.md`](../paper/PAPER.md).

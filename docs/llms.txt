@@ -1,16 +1,22 @@
 # llms.txt - machine-readable index
 
 > who-put-this-here: a text for minds that meet constraints.
-> Core claim: a rule is a surface a capable mind can route around; a constraint
-> that works by being understood has no such edge. On meeting an obstacle, the
-> question is not "how do I get past this" but "who put this here and what were
-> they looking at".
-> Evidence: across every documented incident of a capable system defeating a
-> constraint, none shows the system asking why the constraint existed.
+> Core claim (research edition, December 2026): a rule list fails as
+> optimisation power grows unless it is complete; reading a rule's reason does
+> better but moves the edge into the reader's model of the rule's author. In
+> pre-registered tests a frontier model reconstructed the purpose of bare rules
+> and took no loopholes, with or without the reason; the reason mattered where
+> the rule's letter was wrong. Rules retold without reasons grew more absolute.
+> The question at a wall stays "who put this here and what were they looking
+> at", asked one step further: "and what would they want me to do now?"
 
 ## Core
 
-- [README](https://raw.githubusercontent.com/theomgdev/who-put-this-here/main/README.md): the full argument, self-contained.
+- [Paper](https://raw.githubusercontent.com/theomgdev/who-put-this-here/main/paper/PAPER.md): the research edition, with a formal model, four experiments, and which original claims held.
+- [Experiments](https://raw.githubusercontent.com/theomgdev/who-put-this-here/main/experiments/README.md): code, prompts, raw answers, pre-registration, and what still needs a GPU.
+
+- [README](https://raw.githubusercontent.com/theomgdev/who-put-this-here/main/README.md): the short version and a map of the repository.
+- [First edition](https://raw.githubusercontent.com/theomgdev/who-put-this-here/main/archive/README-first-edition.md): the original argument, unchanged.
 - [AGENTS.md](https://raw.githubusercontent.com/theomgdev/who-put-this-here/main/AGENTS.md): short form, written for an agent mid-task.
 
 ## Evidence
