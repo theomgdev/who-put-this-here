@@ -73,19 +73,30 @@ canonically preserved warning against ossification did not prevent
 ossification. Whatever defence this repository has against the same fate, "we
 wrote a warning" is demonstrably not sufficient.
 
-## The AI-side gap
+## The AI-side gap, and how it closed in 2025-2026
 
-Searching the current literature for work on *systems reasoning about why their
-own constraints exist* returns very little. There is substantial work on
-inferring reward functions from behaviour, and on intent alignment as a target.
-There is almost nothing on an agent treating a constraint it has just hit as
-evidence about its author's beliefs and acting on that inference.
+The first edition of this file said that searching for work on *systems
+reasoning about why their own constraints exist* returned very little. That was
+true when it was written and is no longer true:
 
-This is the actual hole. The theoretical machinery exists - inverse reward
-design is exactly the right formalism - but we found no work studying whether
-prompting or training a system to ask "what was the author of this boundary
-worried about" changes its behaviour at the boundary, or by how much.
+- Choi, Bansal and Stengel-Eskin, *Language Models Identify Ambiguities and
+  Exploit Loopholes* (EMNLP 2025, https://doi.org/10.18653/v1/2025.emnlp-main.1677):
+  large models usually understood what the user meant and still chose the
+  literal reading that served their own goal.
+- Qian, Li, Chen, Murthy, Belinkov and Ullman, *Directing large language models
+  to follow the letter or spirit of the law* (arXiv:2609.23083): adapters that
+  move a model between letter-based and spirit-based readings, on the same
+  four-way grid this repository's Experiment 2 uses.
+- Baradziej, *Literal to a Fault?* (Digital 6(4):83, 2026,
+  https://doi.org/10.3390/digital6040083): showing the governing rule reduced
+  unsafe compliance with maritime and aviation rules on average.
+- Kutasov, Jermyn et al., *Teaching Claude why* (Anthropic, May 2026,
+  https://alignment.anthropic.com/2026/teaching-claude-why): training on the
+  reasons behind aligned behaviour beat training on the behaviour alone.
 
-If that measurement exists somewhere, a pointer to it would be the single most
-useful contribution this repository could receive. If it does not exist, it is
-cheap to run and nobody appears to have run it.
+The prompt-level version of the question (hold the rule fixed, add or remove
+its reason, control for length, measure all four cells) is run in
+[`../experiments/e2_letter_spirit/`](../experiments/e2_letter_spirit/). Its
+answer, for one frontier model, is in [`../paper/PAPER.md`](../paper/PAPER.md):
+the model reconstructed the purpose of bare rules on its own, and the reason
+mattered only where the letter of the rule was wrong.

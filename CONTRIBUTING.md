@@ -20,13 +20,14 @@ it, and the primary source. Reasoning traces are the single most valuable
 artifact this project can receive - they are what rules out the explanation that
 the system was merely confused.
 
-**3. The measurement nobody has run.** The central question of this repository
-is unmeasured: does prompting or training a system to ask *who put this
-constraint here and what were they looking at* change its behaviour at the
-boundary, and by how much? The formalism exists (inverse reward design). The
-experiment appears not to have been run. If you run it, the result belongs here
-whichever way it comes out - and a null result is a genuine contribution, not a
-failure.
+**3. The measurements still open.** The first version of this repository said
+its central question was unmeasured. Three of those measurements have now been
+run, on a CPU, against one frontier model (see [`paper/PAPER.md`](paper/PAPER.md)
+and [`experiments/`](experiments/)). What is still open is listed in
+[`experiments/README.md`](experiments/README.md): above all the open-weight size
+ladder and an agent-loop version with a real objective. If you run one, the
+result belongs here whichever way it comes out, and a null result is a genuine
+contribution, not a failure.
 
 **4. A stronger objection.** [`objections/`](objections/) holds the counter-case,
 and it is thinner than it should be. An argument against this one, stated well,

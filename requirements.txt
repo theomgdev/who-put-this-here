@@ -1,0 +1,7 @@
+# Everything needed to re-run E1 and re-analyse E2-E4 on a CPU.
+numpy>=1.26
+matplotlib>=3.8
+# Only for experiments/e2_letter_spirit/run_open_models.py (not needed otherwise):
+# torch>=2.2
+# transformers>=4.45
+# accelerate>=0.30

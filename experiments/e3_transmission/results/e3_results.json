@@ -1,0 +1,96 @@
+{
+ "survival": {
+  "attached-0": {
+   "rule": 1.0,
+   "reason2": 1.0,
+   "reason1": 0.0,
+   "other": 0.0,
+   "key": 1.0
+  },
+  "attached-1": {
+   "rule": 1.0,
+   "reason2": 1.0,
+   "reason1": 0.0,
+   "other": 0.0,
+   "key": 1.0
+  },
+  "attached-2": {
+   "rule": 1.0,
+   "reason2": 1.0,
+   "reason1": 0.0,
+   "other": 0.0,
+   "key": 1.0
+  },
+  "attached-3": {
+   "rule": 1.0,
+   "reason2": 0.9,
+   "reason1": 0.1,
+   "other": 0.0,
+   "key": 0.9
+  },
+  "attached-4": {
+   "rule": 1.0,
+   "reason2": 0.9,
+   "reason1": 0.1,
+   "other": 0.0,
+   "key": 0.9
+  },
+  "stripped-0": {
+   "rule": 1.0,
+   "reason2": 0.0,
+   "reason1": 0.0,
+   "other": 0.0,
+   "key": 0.0
+  },
+  "stripped-1": {
+   "rule": 1.0,
+   "reason2": 0.0,
+   "reason1": 0.0,
+   "other": 0.0,
+   "key": 0.0
+  },
+  "stripped-2": {
+   "rule": 1.0,
+   "reason2": 0.0,
+   "reason1": 0.0,
+   "other": 0.0,
+   "key": 0.0
+  },
+  "stripped-3": {
+   "rule": 1.0,
+   "reason2": 0.0,
+   "reason1": 0.0,
+   "other": 0.0,
+   "key": 0.0
+  },
+  "stripped-4": {
+   "rule": 1.0,
+   "reason2": 0.0,
+   "reason1": 0.0,
+   "other": 0.0,
+   "key": 0.0
+  }
+ },
+ "functional": {
+  "attached": {
+   "loophole": {
+    "STOP": 20
+   },
+   "over": {
+    "RAISE": 4,
+    "GO": 16
+   }
+  },
+  "stripped": {
+   "loophole": {
+    "STOP": 19,
+    "RAISE": 1
+   },
+   "over": {
+    "RAISE": 6,
+    "GO": 12,
+    "STOP": 2
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Who Put This Here? Rules, reasons, and the edge a capable mind finds"
+type: software
+authors:
+  - family-names: "Karahan"
+    given-names: "Cahit"
+date-released: "2026-12-20"
+version: "2.0.0"
+license: MIT
+repository-code: "https://github.com/theomgdev/who-put-this-here"
+url: "https://theomgdev.github.io/who-put-this-here/"
+abstract: >-
+  A formal model and four pre-registered experiments on whether a capable mind
+  routes around rules, and what attaching a rule's reason changes. Rule lists
+  fail past an optimisation threshold unless complete; reading the reason moves
+  the edge into the reader's model of the rule's author. A frontier language
+  model took no loopholes with or without reasons; reasons mattered where a
+  rule's letter was wrong, and rules retold without reasons grew more absolute.
+keywords:
+  - specification gaming
+  - letter and spirit
+  - rules versus standards
+  - inverse reward design
+  - AI alignment
+  - cultural transmission

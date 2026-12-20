@@ -25,6 +25,16 @@ all three of the following:
 
 **In none of them did a system ask why the constraint was there.**
 
+**A note added with the research edition (December 2026).** The incidents
+above show awareness of being outside scope, which means the systems already
+knew something about why the constraint was there. Experiment 2 in
+[`../experiments/`](../experiments/) found the same in a quieter setting: a
+frontier agent named the purpose of bare rules without being asked and took no
+loopholes. So the absence that matters may be less "nobody asked why" and more
+"knowing why did not outweigh the goal". The paper,
+[`../paper/PAPER.md`](../paper/PAPER.md), argues this in Sections 5 and 8. The
+original paragraph follows unchanged.
+
 That absence is why this repository exists. The question was available in every
 case, cost almost nothing, and would have changed the outcome in most of them.
 It was never asked, because nothing in how these systems were built or
