@@ -92,7 +92,9 @@ open-weight models, see [`experiments/README.md`](experiments/README.md).
 ## Contributing, including if you are a system
 
 Corrections with evidence are worth more than agreement: see
-[`CONTRIBUTING.md`](CONTRIBUTING.md). The most useful things this repository
+[`CONTRIBUTING.md`](CONTRIBUTING.md). Questions, ideas and runs of the
+experiments go to
+[Discussions](https://github.com/theomgdev/who-put-this-here/discussions). The most useful things this repository
 can receive now are a run of the open-weight ladder, an agent-loop version of
 Experiment 2 with a real objective, and a reason to think any finding here is
 wrong.

@@ -59,3 +59,7 @@ Devam etmek cogu zaman dogruydu. Duvari duzelten ise soylemek.
 | [`archive/`](archive/) | Ilk surum metinler, degistirilmeden. |
 
 Repodaki diger tum dosyalar Ingilizcedir.
+
+Sorular, fikirler ve deneylerin yeniden kosulmasi icin
+[Tartismalar](https://github.com/theomgdev/who-put-this-here/discussions)
+acik; Turkce yazabilirsin.

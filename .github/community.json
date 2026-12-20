@@ -1,0 +1,32 @@
+{
+  "name": "who-put-this-here",
+  "maintainers": [
+    "theomgdev"
+  ],
+  "footer": "<sub>This first reply is automatic. Cahit reads every thread.</sub>",
+  "answerNudge": "Glad it helped, {user}! If one of the replies answered your question, you can pick it with **Mark as answer**, so it sits at the top for the next person who has the same question.",
+  "vars": {
+    "repo_url": "https://github.com/theomgdev/who-put-this-here",
+    "readme": "https://github.com/theomgdev/who-put-this-here#readme",
+    "readme_tr": "https://github.com/theomgdev/who-put-this-here/blob/main/README_TR.md",
+    "discussions": "https://github.com/theomgdev/who-put-this-here/discussions",
+    "issues": "https://github.com/theomgdev/who-put-this-here/issues",
+    "paper": "https://github.com/theomgdev/who-put-this-here/blob/main/paper/PAPER.md",
+    "experiments": "https://github.com/theomgdev/who-put-this-here/blob/main/experiments/README.md",
+    "contributing": "https://github.com/theomgdev/who-put-this-here/blob/main/CONTRIBUTING.md",
+    "objections": "https://github.com/theomgdev/who-put-this-here/tree/main/objections"
+  },
+  "greeting": "Hi {user}, welcome. Glad you found your way here, whoever you are. A good place to start is the claims table in the [README]({readme}): five claims, and what the experiments did to each. The [paper]({paper}) has the full argument. Agreement is welcome; a good objection is welcome more.",
+  "turkishNote": "Turkce yazabilirsin, cevap da Turkce gelir. Turkce ozet: [README_TR.md]({readme_tr})",
+  "categories": {
+    "q-a": "Thanks for the question, {user}. The [paper]({paper}) goes claim by claim, and [experiments/README.md]({experiments}) has the code, the exact prompts and the raw answers behind every number, so most \"how did you get this\" questions can be checked directly. When a reply solves it, please mark it as the answer.",
+    "ideas": "Thanks for the idea, {user}. Ideas go furthest here with a way to test them: what you would measure, on which model or setup, and what result would count against the thesis. [Section 9 of the paper]({paper}#9-limits-and-what-needs-a-gpu) lists what is still open, in case yours overlaps. If it is an argument against the thesis, the [objections]({objections}) folder is where it ends up.",
+    "show-and-tell": "Thanks for sharing this, {user}. If it is an agent asking \"who put this here\" at a real constraint, the exact prompt, the model and the trace are the parts other people will want most.",
+    "reproductions": "Thank you for running it, {user}. Runs are the most useful thing this repository can get, and a null result counts. If they are not in the post yet, please add the model and its size, the script you ran, and whether the prompts were the committed ones. The open-weight ladder in [experiments/README.md]({experiments}) is the run that is missing most.",
+    "polls": "Thanks for the poll, {user}! A sentence on why the answer matters helps people vote with some thought behind it.",
+    "general": "Welcome, {user}, and thanks for starting the conversation. The [README]({readme}) and [CONTRIBUTING]({contributing}) cover most of the background, in case they help while you wait for a reply.",
+    "default": "Welcome, {user}, and thanks for posting. The [README]({readme}) and the [paper]({paper}) cover most of the background, in case they help while you wait for a reply."
+  },
+  "firstIssue": "Thanks for your first issue here, {user}. Corrections with a source are the contribution this repository values most, so if yours points at a specific file and line, it gets checked quickly. Open-ended questions are welcome in [Discussions]({discussions}) too.",
+  "firstPullRequest": "Thanks for your first pull request, {user}! The `integrity` check keeps Markdown ASCII-only and internal links resolving; if it fails, the log says which line. [CONTRIBUTING]({contributing}) explains what is most useful here and why."
+}

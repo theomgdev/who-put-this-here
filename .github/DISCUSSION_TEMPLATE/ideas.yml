@@ -1,0 +1,29 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are most useful with a way to check them. Rough is fine; the fields below are only prompts.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How could it be tested?
+      description: What you would measure, what result you expect, and what result would show it is wrong.
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: Closest existing experiment (optional)
+      options:
+        - E1 simulation
+        - E2 letter and spirit
+        - E2b pressure
+        - E3 transmission
+        - E4 mirror
+        - Open-weight ladder (run_open_models.py)
+        - Agent-loop version of E2
+        - Something new

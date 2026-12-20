@@ -1,0 +1,48 @@
+title: "[Repro] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for running it. Matching numbers and mismatches are both useful; a mismatch is a finding, not a failure.
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: What you ran
+      multiple: true
+      options:
+        - E1 simulation
+        - E2 letter and spirit
+        - E2b pressure
+        - E3 transmission
+        - E4 mirror
+        - Open-weight ladder (run_open_models.py)
+        - Agent-loop version of E2
+        - Something new
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Numbers match the paper
+        - Close, small differences
+        - Clearly different
+        - Could not run it
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Hardware, OS, Python and library versions, model name and size.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: The values you got next to the ones in the paper, or the error. Paste logs here.
+    validations:
+      required: true
