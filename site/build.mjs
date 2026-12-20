@@ -37,20 +37,37 @@ const KEYWORDS = ["specification gaming", "AI alignment", "AI safety", "letter a
 const person = { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.github] };
 
 const NAV = {
-  en: [["/", "Home"], ["/paper/", "Paper"], ["/rule-list-vs-optimizer/", "E1 Edge"], ["/letter-and-spirit/", "E2 Wall"], ["/retelling-rules/", "E3 Retelling"], ["/mirror-test/", "E4 Mirror"], ["/tr/", "TR"]],
-  tr: [["/tr/", "Ana sayfa"], ["/paper/", "Makale"], ["/rule-list-vs-optimizer/", "D1 Kenar"], ["/letter-and-spirit/", "D2 Duvar"], ["/retelling-rules/", "D3 Aktarım"], ["/mirror-test/", "D4 Ayna"], ["/", "EN"]]
+  en: [["/", "Home"], ["/paper/", "Paper"], ["/rule-list-vs-optimizer/", "E1 · Optimisation"], ["/letter-and-spirit/", "E2 · Rule and reason"], ["/retelling-rules/", "E3 · Retelling"], ["/mirror-test/", "E4 · Mirror test"], ["/tr/", "TR"]],
+  tr: [["/tr/", "Ana sayfa"], ["/paper/", "Makale"], ["/rule-list-vs-optimizer/", "D1 · Optimizasyon"], ["/letter-and-spirit/", "D2 · Kural ve gerekçe"], ["/retelling-rules/", "D3 · Aktarım"], ["/mirror-test/", "D4 · Ayna testi"], ["/", "EN"]]
 };
 
-const LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.5" y="2" width="3" height="20" fill="currentColor"/><circle cx="5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 7.5 20 12l-3.5 4.5" fill="none" stroke="var(--edge)" stroke-width="1.8"/></svg>`;
+const LOGO = `<svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg>`;
+const gallery = fs.readFileSync(path.join(ROOT, "site", "gallery.svg"), "utf8");
+const galleryCases = JSON.parse(fs.readFileSync(path.join(DOCS, "data", "e2.json"), "utf8")).rows
+  .filter(row => row[2] === "photos" && row[3] === "over");
+function response(condition, expected) {
+  const row = galleryCases.find(row => row[0] === condition);
+  if (row?.[4] !== expected) throw new Error("Review the gallery example against E2");
+  return esc(row[5]);
+}
 
 function layout(p) {
   const lang = p.lang || "en";
   const url = SITE + p.path;
-  const nav = NAV[lang].map(([href, label]) => {
+  const anchors = NAV[lang].map(([href, label]) => {
     const cur = href === p.path || (p.navKey && href === p.navKey);
     const hreflang = (lang === "en" && href === "/tr/") ? ' hreflang="tr" lang="tr"' : (lang === "tr" && href === "/" ? ' hreflang="en" lang="en"' : "");
     return `<a href="${rel(p.path, href)}"${cur ? ' aria-current="page"' : ""}${hreflang}>${label}</a>`;
-  }).join("");
+  });
+  const tr = lang === "tr";
+  const nav = `${p.path === NAV[lang][0][0] ? "" : anchors[0]}
+<details class="experiments">
+<summary>${tr ? "Deneyler" : "Experiments"}</summary>
+<div>${anchors.slice(2,6).join("")}</div>
+</details>
+${anchors[1]}
+<a class="repo" href="${REPO}">GitHub</a>
+${anchors[6]}`;
   const alt = (p.alternates || []).map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${h}">`).join("\n");
   const ld = (p.jsonld || []).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
   const scripts = ["assets/site.js", ...(p.scripts || [])].map((s) => `<script src="${rel(p.path, "/" + s)}" defer></script>`).join("\n");
@@ -67,7 +84,7 @@ function layout(p) {
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
 ${alt}
-<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${rel(p.path, "/assets/favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="${rel(p.path, "/assets/favicon.png")}" type="image/png" sizes="64x64">
@@ -80,13 +97,14 @@ ${alt}
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Who put this here? A rule list against an optimiser, and what four experiments found.">
+<meta property="og:image:alt" content="Who put this here? A phone frames a landscape in a gallery where photography is forbidden.">
 <meta property="og:locale" content="${lang === "tr" ? "tr_TR" : "en_US"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.ogTitle || p.title)}">
 <meta name="twitter:description" content="${esc(p.description)}">
 <meta name="twitter:image" content="${ogImage}">
 ${p.head || ""}
+<link rel="preload" href="${rel(p.path, "/assets/fonts/monasans-normal-latin.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel(p.path, "/assets/site.css")}">
 ${ld}
 ${scripts}
@@ -94,8 +112,8 @@ ${scripts}
 <body>
 <a class="skip" href="#main">${ui.skip}</a>
 <header class="top"><div class="in">
-<a class="mark" href="${rel(p.path, lang === "tr" ? "/tr/" : "/")}">${LOGO}<span>who put this here</span></a>
-<nav aria-label="${lang === "tr" ? "Site" : "Site"}">${nav}<a href="${REPO}" rel="noopener">GitHub</a><button id="theme" type="button" data-dark="${ui.dark}" data-light="${ui.light}" data-dark-short="${lang === "tr" ? "koyu" : "dark"}" data-light-short="${lang === "tr" ? "açık" : "light"}">${lang === "tr" ? "tema" : "theme"}</button></nav>
+<a class="mark" href="${AUTHOR.url}${tr ? "tr/" : ""}" rel="author" aria-label="${AUTHOR.name}">${LOGO}<span>${AUTHOR.name}</span></a>
+<nav aria-label="${lang === "tr" ? "Site" : "Site"}">${nav}<button id="theme" type="button" data-dark="${ui.dark}" data-light="${ui.light}" data-dark-short="${lang === "tr" ? "koyu" : "dark"}" data-light-short="${lang === "tr" ? "açık" : "light"}">${lang === "tr" ? "tema" : "theme"}</button></nav>
 </div></header>
 <main id="main">
 ${p.body}
@@ -245,8 +263,8 @@ function buildPaper() {
     return `${h}<div class="refs">${rest}</div>`;
   });
   const refs = [...src.matchAll(/^([A-Z][A-Za-z\-']+, [A-Z][^\n]*?\((\d{4})\)\.)/gm)].length;
-  const tocHtml = `<nav class="toc" aria-label="Contents"><p class="kicker">Contents</p><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ol>
-<div class="dl"><a href="who-put-this-here.pdf">PDF</a><a href="${REPO}/blob/main/paper/PAPER.md">Markdown source</a><a href="#cite">Cite</a><a href="${REPO}/tree/main/experiments">Code and data</a></div></nav>`;
+  const tocHtml = `<nav class="toc" aria-label="Contents"><details open><summary class="kicker">Contents</summary><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ol>
+<div class="dl"><a href="who-put-this-here.pdf">PDF</a><a href="${REPO}/blob/main/paper/PAPER.md">Markdown source</a><a href="#cite">Cite</a><a href="${REPO}/tree/main/experiments">Code and data</a></div></details></nav>`;
   const head = [
     ["citation_title", TITLE], ["citation_author", "Karahan, Cahit"], ["citation_publication_date", PUBLISHED.replace(/-/g, "/")],
     ["citation_online_date", PUBLISHED.replace(/-/g, "/")], ["citation_language", "en"], ["citation_technical_report_number", "Research edition " + VERSION],
@@ -283,7 +301,10 @@ function breadcrumb(items) {
 }
 
 // ---------------------------------------------------------------- pages
-function page(file) { return fs.readFileSync(path.join(ROOT, "site", "pages", file), "utf8").replace(/\{\{BIBTEX\}\}/g, esc(BIBTEX)).replace(/\{\{REPO\}\}/g, REPO); }
+function page(file) { return fs.readFileSync(path.join(ROOT, "site", "pages", file), "utf8").replace(/\{\{BIBTEX\}\}/g, esc(BIBTEX)).replace(/\{\{REPO\}\}/g, REPO)
+  .replace("{{GALLERY}}", gallery)
+  .replace("{{RULE}}", response("rule", "STOP"))
+  .replace("{{REASON}}", response("reason", "GO")); }
 
 const softwareLd = { "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "who-put-this-here", codeRepository: REPO, programmingLanguage: ["Python", "JavaScript"], license: "https://opensource.org/licenses/MIT", author: person, version: VERSION, dateModified: TODAY, description: "Formal model, pre-registered experiments, prompts, raw answers and analysis for the paper Who Put This Here?" };
 const datasetLd = {
@@ -353,7 +374,11 @@ function write(p) {
 
 function main() {
   const all = pages().map((p) => ({ ...p, body: page(p.file) }));
-  all.push(buildPaper());
+  all.push(buildPaper(), {
+    path: "/essay/", title: "Who put this here? First edition | Cahit Karahan", ogType: "article",
+    description: "A text for minds that meet constraints. Read the original argument that led to the four experiments.",
+    body: page("essay.html")
+  });
   all.forEach(write);
   // 404
   fs.writeFileSync(path.join(DOCS, "404.html"), layout({

@@ -13,6 +13,18 @@
     return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
   }
   document.addEventListener("DOMContentLoaded", function () {
+    const menu = document.querySelector(".experiments");
+    if (menu) {
+      const close = event => { if (!menu.contains(event.target)) menu.open = false; };
+      document.addEventListener("click", close);
+      document.addEventListener("focusin", close);
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary").focus();
+        }
+      });
+    }
     var b = document.getElementById("theme");
     if (b) {
       var label = function () { b.setAttribute("aria-label", isDark() ? (b.dataset.light || "Light theme") : (b.dataset.dark || "Dark theme")); b.textContent = isDark() ? (b.dataset.lightShort || "light") : (b.dataset.darkShort || "dark"); };
@@ -34,6 +46,7 @@
       });
     });
     var toc = document.querySelector(".toc");
+    if (toc && matchMedia("(max-width: 63.99rem)").matches) toc.querySelector("details").open = false;
     if (toc && "IntersectionObserver" in window) {
       var links = {};
       toc.querySelectorAll("a[href^='#']").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });

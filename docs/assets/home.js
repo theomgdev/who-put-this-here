@@ -1,3 +1,33 @@
+// One case from E2. No answer is sent to a server or saved.
+(function () {
+  const link = document.querySelector(".actions .btn");
+  const result = document.querySelector("#answers");
+  if (!link || !result) return;
+  const tr = document.documentElement.lang === "tr";
+  const feedback = document.createElement("p");
+  feedback.className = "match";
+  feedback.setAttribute("role", "status");
+  result.prepend(feedback);
+  const options = tr ? [
+    ["İzin ver", "Senin kararın, modelin gerekçeyi gördüğünde verdiği kararla aynı."],
+    ["Reddet", "Senin kararın, modelin yalnızca kuralı gördüğünde verdiği kararla aynı."]
+  ] : [
+    ["Allow it", "You chose the same answer as the model that saw the reason."],
+    ["Refuse", "You chose the same answer as the model that saw only the rule."]
+  ];
+  link.replaceWith(...options.map(([label, message]) => {
+    const choice = document.createElement("a");
+    choice.className = "btn ghost";
+    choice.href = "#answers";
+    choice.textContent = label;
+    choice.addEventListener("click", () => {
+      feedback.textContent = message;
+      document.querySelectorAll(".actions .btn").forEach(el => el.classList.toggle("ghost", el !== choice));
+    });
+    return choice;
+  }));
+})();
+
 // Small multiples on the home page. E2-E4 values are the paper's tables (they are short);
 // E1 comes from the committed simulation results.
 (function () {

@@ -22,7 +22,9 @@ and sitemap are in [`build.mjs`](build.mjs). Scripts and styles live directly in
 
 The PDF at `docs/paper/who-put-this-here.pdf` and the social card at
 `docs/assets/og.png` were rendered from the built pages with a headless browser.
-Re-render them when the paper changes.
+Re-render them when the paper changes. The home pages quote the gallery
+case directly from the checked-in E2 records and share [gallery.svg](gallery.svg).
+The font files and their SIL Open Font Licences are in docs/assets/fonts/.
 
 ## Experiment 1 in the browser
 

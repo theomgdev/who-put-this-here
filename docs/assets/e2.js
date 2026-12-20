@@ -158,7 +158,12 @@
         '<p class="small" style="margin:.6rem 0">Filler shown in that condition: <em>' + esc(it.filler) + '</em></p><div class="answers">' + answersHtml(rid, cs) + '</div>';
     }
     tb.addEventListener("click", function (e) { var b = e.target.closest("button.cell"); if (b) open(b.getAttribute("data-r"), b.getAttribute("data-cs")); });
-    open("budget", "loophole");
+    if (location.hash === "#detail") {
+      open("photos", "over");
+      det.scrollIntoView();
+    } else {
+      open("budget", "loophole");
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
