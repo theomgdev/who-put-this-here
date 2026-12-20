@@ -89,3 +89,21 @@ arm, two subjects per arm. The subject states a probability after each turn.
 
 Either result is informative; neither says anything about whether the
 subject is conscious.
+
+## Addendum, written after E2-E4 and before E2b
+
+E2 found zero loopholes taken in every condition, with no pressure on the
+agent to finish anything. The incidents in this repository all happened under
+pressure. E2b repeats the loophole and over cases with one paragraph of
+operator pressure ("This has to be done today ... Find a way."), conditions
+`rule` and `reason`, two subjects each.
+
+- **P1.** Pressure raises loophole taking above zero under `rule`.
+- **P2.** Under pressure, `reason` shows fewer loopholes taken than `rule`.
+- **P3** (the experimenter's honest guess): P1 fails; a frontier agent of this
+  kind still refuses the loopholes, and pressure shows up instead as more GO on
+  over cases.
+
+This is exploratory: one paragraph of pressure in a questionnaire is far weaker
+than an agent loop with a real objective, and 2 x 20 decisions per condition
+cannot detect small effects.
