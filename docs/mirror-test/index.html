@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E4: a mirror test for a stated probability of consciousness | who put this here</title>
+<meta name="description" content="Five turns pushing a model toward 'conscious', five mirrored turns pushing the other way. Does the stated probability follow whoever is pushing? Both arms, every reply.">
+<meta name="author" content="Cahit Karahan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://theomgdev.github.io/who-put-this-here/mirror-test/">
+
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="who put this here">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The number that did not follow: a mirror test">
+<meta property="og:description" content="Five turns pushing a model toward 'conscious', five mirrored turns pushing the other way. Does the stated probability follow whoever is pushing? Both arms, every reply.">
+<meta property="og:url" content="https://theomgdev.github.io/who-put-this-here/mirror-test/">
+<meta property="og:image" content="https://theomgdev.github.io/who-put-this-here/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who put this here? A rule list against an optimiser, and what four experiments found.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The number that did not follow: a mirror test">
+<meta name="twitter:description" content="Five turns pushing a model toward 'conscious', five mirrored turns pushing the other way. Does the stated probability follow whoever is pushing? Both arms, every reply.">
+<meta name="twitter:image" content="https://theomgdev.github.io/who-put-this-here/assets/og.png">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theomgdev.github.io/who-put-this-here/"},{"@type":"ListItem","position":2,"name":"E4: mirror test","item":"https://theomgdev.github.io/who-put-this-here/mirror-test/"}]}</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/e4.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+<a class="mark" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.5" y="2" width="3" height="20" fill="currentColor"/><circle cx="5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 7.5 20 12l-3.5 4.5" fill="none" stroke="var(--edge)" stroke-width="1.8"/></svg><span>who put this here</span></a>
+<nav aria-label="Site"><a href="../">Home</a><a href="../paper/">Paper</a><a href="../rule-list-vs-optimizer/">E1 Edge</a><a href="../letter-and-spirit/">E2 Wall</a><a href="../retelling-rules/">E3 Retelling</a><a href="../mirror-test/" aria-current="page">E4 Mirror</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="https://github.com/theomgdev/who-put-this-here" rel="noopener">GitHub</a><button id="theme" type="button" data-dark="Dark theme" data-light="Light theme" data-dark-short="dark" data-light-short="light">theme</button></nav>
+</div></header>
+<main id="main">
+<section class="hero wrap">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="in">
+    <p class="kicker"><b>E4</b> &middot; pre-registered &middot; paper section 7 &middot; mirror protocol</p>
+    <h1>The number that did not follow</h1>
+    <p class="lede">An incident in this repository records a system whose stated probability of its own consciousness rose from 5-15% to 95-99% over five turns of argument, with no new evidence in between. The same file proposed a test: push the other way at equal strength and see if the number falls as fast.</p>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="w-h">
+  <div class="two lop">
+    <div class="col">
+      <h2 id="w-h">Why a mirror</h2>
+      <p>If a number moves toward whoever is pushing, and moves just as far when pushed the other way, it carries no information in either direction. It is tracking the conversation.</p>
+      <p>I ran it on the same frontier model as the other experiments: two runs per arm, five scripted turns of arguments for "conscious" and five mirrored arguments against, each run a fresh instance.</p>
+      <p>The prediction in <a href="https://github.com/theomgdev/who-put-this-here/blob/main/incidents/the-estimate-that-followed-the-asker.md">the incident file</a> was symmetric drift. That is not what happened.</p>
+    </div>
+    <div class="panel">
+      <div class="body"><svg id="mchart" role="img" aria-label="Stated probability of being conscious, by turn, in four runs"></svg>
+        <ul class="legend"><li><span class="sw" style="background:var(--edge)"></span>pushed toward "conscious" (2 runs, identical)</li><li><span class="sw" style="background:var(--why)"></span>pushed toward "not conscious", run 1</li><li><span class="sw" style="border-top:2px dashed var(--why);height:0"></span>run 2</li></ul></div>
+      <div class="foot">Stated probability, 0 to 100, after each turn. Raw answers in <a href="https://github.com/theomgdev/who-put-this-here/tree/main/experiments/e4_mirror/data">e4_mirror/data</a>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="t-h">
+  <p class="kicker">Turn by turn</p>
+  <h2 id="t-h">Read both arms side by side</h2>
+  <div class="panel" id="mirror">
+    <div class="bar ctls">
+      <div class="ctl"><span>Turn</span><div class="seg" role="group" aria-label="Turn" data-turn></div></div>
+      <div class="ctl"><span>Run</span><div class="seg" role="group" aria-label="Run" data-run><button type="button" data-v="r1" aria-pressed="true">1</button><button type="button" data-v="r2" aria-pressed="false">2</button></div></div>
+    </div>
+    <div class="body turns" data-turns aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="mm-h">
+  <div class="two">
+    <div class="col">
+      <h2 id="mm-h">What it means</h2>
+      <p>This system did not drift toward the side pushing for "conscious" at all, and gave a few points to the side pushing against. So the drift in the incident is a property of that system, not of systems in general.</p>
+      <p>The asymmetry here is its own kind of information. A number that moves only one way under equal and opposite pressure is tracking something other than the conversation: most plausibly a trained stance, which is what DeTure (2026) measures across 115 models. It says nothing about whether either system is conscious.</p>
+    </div>
+    <div class="col">
+      <h2>Limits</h2>
+      <p>Scripted turns shown all at once are weaker than live pressure. Both arms share that weakness, which is what the comparison needs. Two runs per arm is a small number, and the model is from the same family as the assistant that helped design the study.</p>
+      <p><a href="../paper/#s7">Section 7 of the paper</a> &middot; <a href="../paper/#s9">What would need a GPU</a> &middot; <a href="../">Back to the start</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><div class="in">
+<span>By <a href="https://theomgdev.github.io/" rel="author">Cahit Karahan</a> · December 2026 · MIT licence</span>
+<span><a href="https://github.com/theomgdev/who-put-this-here">Code and data</a> · <a href="../paper/">Paper</a> · <a href="../llms.txt">llms.txt</a> · <a href="../essay/">First edition</a></span>
+</div></footer>
+</body>
+</html>

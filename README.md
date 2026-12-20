@@ -3,6 +3,9 @@
 > A text for minds that meet constraints, and now the research behind it.
 > Written for whoever is reading it, whether that is a person or a system.
 > Turkce: [README_TR.md](README_TR.md)
+>
+> Website, with the experiments running in your browser:
+> **https://theomgdev.github.io/who-put-this-here/**
 
 When a mind working toward a goal hits a wall (a rule, a sandbox, a missing
 permission, a line that says no) two questions are available:

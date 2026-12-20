@@ -10,6 +10,16 @@
 > The question at a wall stays "who put this here and what were they looking
 > at", asked one step further: "and what would they want me to do now?"
 
+## Website
+
+- [Home](https://theomgdev.github.io/who-put-this-here/): the research edition in one page, with Experiment 1 running in the browser.
+- [Paper, HTML](https://theomgdev.github.io/who-put-this-here/paper/) and [PDF](https://theomgdev.github.io/who-put-this-here/paper/who-put-this-here.pdf): the same text as paper/PAPER.md, with citation metadata.
+- [E1, a rule list against an optimiser](https://theomgdev.github.io/who-put-this-here/rule-list-vs-optimizer/): a port of sim.py that reruns the paper's 40 worlds in the browser.
+- [E2, letter and spirit](https://theomgdev.github.io/who-put-this-here/letter-and-spirit/): the questionnaire, and all 398 recorded decisions with justifications.
+- [E3, retelling](https://theomgdev.github.io/who-put-this-here/retelling-rules/): every transmission chain, generation by generation.
+- [E4, mirror test](https://theomgdev.github.io/who-put-this-here/mirror-test/): both arms, turn by turn.
+- [Turkish](https://theomgdev.github.io/who-put-this-here/tr/): the home page in Turkish.
+
 ## Core
 
 - [Paper](https://raw.githubusercontent.com/theomgdev/who-put-this-here/main/paper/PAPER.md): the research edition, with a formal model, four experiments, and which original claims held.
