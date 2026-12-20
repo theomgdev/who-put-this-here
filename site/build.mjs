@@ -74,7 +74,7 @@ ${anchors[6]}`;
   const ogImage = SITE + "/assets/og.png";
   const ui = lang === "tr" ? { skip: "İçeriğe geç", dark: "Koyu tema", light: "Açık tema", code: "Kod ve veri", lic: "MIT lisansı", by: "Yazan" } : { skip: "Skip to content", dark: "Dark theme", light: "Light theme", code: "Code and data", lic: "MIT licence", by: "By" };
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -84,8 +84,8 @@ ${anchors[6]}`;
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
 ${alt}
-<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2">
+<script>try{if(localStorage.getItem('wpth-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#141311'}}catch(e){}</script>
 <link rel="icon" href="${rel(p.path, "/assets/favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="${rel(p.path, "/assets/favicon.png")}" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="${rel(p.path, "/assets/apple-touch-icon.png")}">

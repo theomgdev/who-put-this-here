@@ -41,13 +41,6 @@
   --focus: #6cc0c9;
   color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #141311; --paper-2: #1c1a17; --ink: #ebe5d8; --ink-2: #bdb5a5; --ink-3: #8a8273;
-    --rule: #34302a; --edge: #f0674a; --edge-soft: rgba(240, 103, 74, .13); --why: #6cc0c9;
-    --why-soft: rgba(108, 192, 201, .12); --raise: #d9b04a; --focus: #6cc0c9; color-scheme: dark;
-  }
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }

@@ -3,15 +3,7 @@
   "use strict";
   var root = document.documentElement;
 
-  // theme: follows the system until the reader picks one
-  var saved = null;
-  try { saved = localStorage.getItem("wpth-theme"); } catch (e) {}
-  if (saved) root.setAttribute("data-theme", saved);
-  function isDark() {
-    var t = root.getAttribute("data-theme");
-    if (t) return t === "dark";
-    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
-  }
+  function isDark() { return root.dataset.theme === "dark"; }
   document.addEventListener("DOMContentLoaded", function () {
     const menu = document.querySelector(".experiments");
     if (menu) {
@@ -32,6 +24,7 @@
       b.addEventListener("click", function () {
         var next = isDark() ? "light" : "dark";
         root.setAttribute("data-theme", next);
+        document.querySelector('meta[name=theme-color]').content = isDark() ? '#141311' : '#f8f7f2';
         try { localStorage.setItem("wpth-theme", next); } catch (e) {}
         label();
         document.dispatchEvent(new CustomEvent("themechange"));
