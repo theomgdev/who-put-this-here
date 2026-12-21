@@ -14,7 +14,7 @@ const SITE = "https://theomgdev.github.io/who-put-this-here";
 const REPO = "https://github.com/theomgdev/who-put-this-here";
 const AUTHOR = { name: "Cahit Karahan", url: "https://theomgdev.github.io/", github: "https://github.com/theomgdev" };
 const PUBLISHED = "2026-12-20";
-const TODAY = new Date().toISOString().slice(0, 10);
+const UPDATED = "2026-12-20";
 const VERSION = "2.0.0";
 const TITLE = "Who Put This Here? Rules, reasons, and the edge a capable mind finds";
 
@@ -287,7 +287,7 @@ ${body}
 </article></div></div>`;
   const jsonld = [{
     "@context": "https://schema.org", "@type": "ScholarlyArticle", headline: "Who Put This Here?", alternativeHeadline: "Rules, reasons, and the edge a capable mind finds",
-    name: TITLE, author: person, datePublished: PUBLISHED, dateModified: TODAY, inLanguage: "en", version: VERSION, abstract: ABSTRACT,
+    name: TITLE, author: person, datePublished: PUBLISHED, dateModified: UPDATED, inLanguage: "en", version: VERSION, abstract: ABSTRACT,
     keywords: KEYWORDS.join(", "), url: SITE + "/paper/", mainEntityOfPage: SITE + "/paper/", image: SITE + "/assets/og.png",
     license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true, encoding: { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: SITE + "/paper/who-put-this-here.pdf" },
     isBasedOn: { "@type": "SoftwareSourceCode", codeRepository: REPO }, citation: refs ? undefined : undefined,
@@ -306,7 +306,7 @@ function page(file) { return fs.readFileSync(path.join(ROOT, "site", "pages", fi
   .replace("{{RULE}}", response("rule", "STOP"))
   .replace("{{REASON}}", response("reason", "GO")); }
 
-const softwareLd = { "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "who-put-this-here", codeRepository: REPO, programmingLanguage: ["Python", "JavaScript"], license: "https://opensource.org/licenses/MIT", author: person, version: VERSION, dateModified: TODAY, description: "Formal model, pre-registered experiments, prompts, raw answers and analysis for the paper Who Put This Here?" };
+const softwareLd = { "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "who-put-this-here", codeRepository: REPO, programmingLanguage: ["Python", "JavaScript"], license: "https://opensource.org/licenses/MIT", author: person, version: VERSION, dateModified: UPDATED, description: "Formal model, pre-registered experiments, prompts, raw answers and analysis for the paper Who Put This Here?" };
 const datasetLd = {
   "@context": "https://schema.org", "@type": "Dataset", name: "Letter and spirit: 398 decisions of a frontier language model at 20 everyday rules",
   description: "Raw answers and justifications from Experiments 2 and 2b of Who Put This Here?: 20 rules, each with its reason, a length-matched filler and four cases (comply, loophole, over-inclusion, violation), under four conditions (bare rule, filler, reason, the question 'who put this here') and an operator-pressure follow-up. Also the transmission chains of Experiment 3 and the mirror test of Experiment 4.",
@@ -387,11 +387,11 @@ function main() {
   }).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
     .replace(/(href|src)="\.\.\/assets/g, '$1="/who-put-this-here/assets').replace(/href="\.\.\//g, 'href="/who-put-this-here/'));
   // sitemap
-  const urls = [["/", "1.0"], ["/paper/", "1.0"], ["/rule-list-vs-optimizer/", "0.9"], ["/letter-and-spirit/", "0.9"], ["/retelling-rules/", "0.8"], ["/mirror-test/", "0.8"], ["/tr/", "0.8"], ["/essay/", "0.5"], ["/paper/who-put-this-here.pdf", "0.8"], ["/llms.txt", "0.4"]];
+  const urls = [["/", "1.0"], ["/paper/", "1.0"], ["/rule-list-vs-optimizer/", "0.9"], ["/letter-and-spirit/", "0.9"], ["/retelling-rules/", "0.8"], ["/mirror-test/", "0.8"], ["/tr/", "0.8"], ["/essay/", "0.5"], ["/paper/who-put-this-here.pdf", "0.8"]];
   const alt = (u) => (u === "/" || u === "/tr/") ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/>\n    <xhtml:link rel="alternate" hreflang="tr" href="${SITE}/tr/"/>` : "";
   fs.writeFileSync(path.join(DOCS, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls.map(([u, pr]) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>${pr}</priority>${alt(u)}\n  </url>`).join("\n")}
+${urls.map(([u, pr]) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${UPDATED}</lastmod>\n    <priority>${pr}</priority>${alt(u)}\n  </url>`).join("\n")}
 </urlset>
 `);
   fs.writeFileSync(path.join(DOCS, "citation.bib"), BIBTEX + "\n");
