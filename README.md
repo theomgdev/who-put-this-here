@@ -5,7 +5,7 @@
 > Turkce: [README_TR.md](README_TR.md)
 >
 > Website, with the experiments running in your browser:
-> **https://theomgdev.github.io/who-put-this-here/**
+> **https://whoputthishere.cahitkarahan.com/**
 
 When a mind working toward a goal hits a wall (a rule, a sandbox, a missing
 permission, a line that says no) two questions are available:

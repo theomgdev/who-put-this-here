@@ -20,4 +20,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://theomgdev.github.io/who-put-this-here/sitemap.xml
+Sitemap: https://whoputthishere.cahitkarahan.com/sitemap.xml

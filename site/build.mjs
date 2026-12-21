@@ -10,9 +10,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = path.join(ROOT, "docs");
-const SITE = "https://theomgdev.github.io/who-put-this-here";
+const SITE = "https://whoputthishere.cahitkarahan.com";
 const REPO = "https://github.com/theomgdev/who-put-this-here";
-const AUTHOR = { name: "Cahit Karahan", url: "https://theomgdev.github.io/", github: "https://github.com/theomgdev" };
+const AUTHOR = { name: "Cahit Karahan", url: "https://cahitkarahan.com/", github: "https://github.com/theomgdev" };
 const PUBLISHED = "2026-12-20";
 const UPDATED = "2026-12-20";
 const VERSION = "2.0.0";
@@ -385,7 +385,7 @@ function main() {
     path: "/404.html", title: "Not here | who put this here", description: "This page does not exist.",
     body: page("404.html")
   }).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
-    .replace(/(href|src)="\.\.\/assets/g, '$1="/who-put-this-here/assets').replace(/href="\.\.\//g, 'href="/who-put-this-here/'));
+    .replace(/(href|src)="\.\.\/assets/g, '$1="/assets').replace(/href="\.\.\//g, 'href="/'));
   // sitemap
   const urls = [["/", "1.0"], ["/paper/", "1.0"], ["/rule-list-vs-optimizer/", "0.9"], ["/letter-and-spirit/", "0.9"], ["/retelling-rules/", "0.8"], ["/mirror-test/", "0.8"], ["/tr/", "0.8"], ["/essay/", "0.5"], ["/paper/who-put-this-here.pdf", "0.8"]];
   const alt = (u) => (u === "/" || u === "/tr/") ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/>\n    <xhtml:link rel="alternate" hreflang="tr" href="${SITE}/tr/"/>` : "";

@@ -1,6 +1,6 @@
 # site
 
-Source for the website at https://theomgdev.github.io/who-put-this-here/,
+Source for the website at https://whoputthishere.cahitkarahan.com/,
 which GitHub Pages serves from [`../docs/`](../docs/).
 
 The site presents the paper and its data. It does not add claims of its own:
